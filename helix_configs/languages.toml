@@ -37,6 +37,12 @@ auto-format = true
 checkOnSave = true
 inlayHints = { typeHints = true, parameterHints = true }
 
+# [language-server.rust-analyzer.config.inlayHints]
+# typeHints.enable = false
+# parameterHints.enable = false
+# chainingHints.enable = false
+# closingBraceHints.enable = false
+
 [[language]]
 name = "go"
 auto-format = true

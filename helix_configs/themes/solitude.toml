@@ -1,0 +1,259 @@
+# Solitude for Helix
+# ------------------
+# Ported from the Zed extension "Solitude" by SomeoneWithOptions:
+#   https://github.com/SomeoneWithOptions/zed-solitude/blob/main/themes/solitude.json
+#
+# UI chrome is Solitude verbatim (#101315 background, #cacccc foreground,
+# #798186 muted accent, #de6145 for cursor/links/matches), and syntax colours
+# follow the Zed theme's ashen-derived mapping: red keywords, orange functions,
+# green strings, golden constants, teal types, pink properties, grey operators.
+#
+# Sections:
+#   - Syntax highlighting
+#   - Markup
+#   - Diff
+#   - User interface
+#   - Diagnostics
+#   - Palette
+
+# Syntax highlighting
+# -------------------
+"attribute" = "golden"
+
+"type" = "teal"
+"type.builtin" = "teal"
+"type.enum" = "orange_smolder"
+"type.enum.variant" = "orange_smolder"
+"type.parameter" = "grey_namespace"
+"type.return" = "teal"
+
+"constructor" = "orange_glow"
+
+"constant" = "golden"
+"constant.builtin" = "golden"
+"constant.builtin.boolean" = "red_kindling"
+"constant.character" = "green_light"
+"constant.character.escape" = "orange_smolder"
+"constant.numeric" = "golden"
+"constant.numeric.integer" = "golden"
+"constant.numeric.float" = "golden"
+
+"string" = "green_light"
+"string.regexp" = "green_light"
+"string.special" = "pink"
+"string.special.path" = "green_light"
+"string.special.url" = "green_light"
+"string.special.symbol" = "pink"
+
+"comment" = { fg = "comment", modifiers = ["italic"] }
+"comment.line" = { fg = "comment", modifiers = ["italic"] }
+"comment.block" = { fg = "comment", modifiers = ["italic"] }
+"comment.line.documentation" = { fg = "comment_doc", modifiers = ["italic"] }
+"comment.block.documentation" = { fg = "comment_doc", modifiers = ["italic"] }
+
+"variable" = "text"
+"variable.parameter" = "grey_namespace"
+"variable.builtin" = { fg = "red_glowing", modifiers = ["italic"] }
+"variable.other.member" = "pink"
+
+"label" = "sky"
+
+"punctuation" = "comment_doc"
+"punctuation.bracket" = "comment_doc"
+"punctuation.delimiter" = "comment"
+"punctuation.special" = "orange_smolder"
+
+"keyword" = "red_flame"
+"keyword.control" = "red_flame"
+"keyword.control.conditional" = "red_flame"
+"keyword.control.repeat" = "red_flame"
+"keyword.control.import" = "red_flame"
+"keyword.control.return" = "red_flame"
+"keyword.control.exception" = "red_flame"
+"keyword.function" = "red_flame"
+"keyword.storage" = "red_flame"
+"keyword.storage.type" = "red_flame"
+"keyword.storage.modifier" = "red_flame"
+"keyword.directive" = "pink"
+"keyword.operator" = "grey_operator"
+"keyword.special" = "red_flame"
+
+"operator" = "grey_operator"
+
+"function" = "orange_glow"
+"function.builtin" = "orange_glow"
+"function.method" = "orange_glow"
+"function.declaration" = "orange_glow"
+"function.macro" = "pink"
+
+"tag" = "red_flame"
+"tag.builtin" = "red_flame"
+"tag.attribute" = "golden"
+"tag.delimiter" = "comment"
+
+"namespace" = "grey_namespace"
+"module" = "grey_namespace"
+"special" = "orange_smolder"
+
+# Markup
+# ------
+"markup.heading" = { fg = "golden", modifiers = ["bold"] }
+"markup.heading.marker" = "pink"
+"markup.heading.1" = { fg = "golden", modifiers = ["bold"] }
+"markup.heading.2" = { fg = "golden", modifiers = ["bold"] }
+"markup.heading.3" = { fg = "golden", modifiers = ["bold"] }
+"markup.heading.4" = { fg = "golden", modifiers = ["bold"] }
+"markup.heading.5" = { fg = "golden", modifiers = ["bold"] }
+"markup.heading.6" = { fg = "golden", modifiers = ["bold"] }
+"markup.list" = "orange_glow"
+"markup.list.numbered" = "orange_glow"
+"markup.list.unnumbered" = "orange_glow"
+"markup.list.unchecked" = "comment"
+"markup.list.checked" = "green_light"
+"markup.bold" = { fg = "golden", modifiers = ["bold"] }
+"markup.italic" = { fg = "orange_glow", modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "green_light", modifiers = ["underlined"] }
+"markup.link.text" = { fg = "teal", modifiers = ["italic"] }
+"markup.link.label" = "green_light"
+"markup.raw" = { fg = "green_light", bg = "surface" }
+"markup.raw.inline" = { fg = "green_light", bg = "surface" }
+"markup.raw.block" = { fg = "green_light", bg = "surface" }
+"markup.quote" = { fg = "comment_doc", modifiers = ["italic"] }
+
+# Diff
+# ----
+"diff.plus" = "green_light"
+"diff.minus" = "red_kindling"
+"diff.delta" = "orange_glow"
+"diff.delta.moved" = "sky"
+"diff.delta.conflict" = "orange_smolder"
+"diff.plus.gutter" = "green_light"
+"diff.minus.gutter" = "red_kindling"
+"diff.delta.gutter" = "orange_glow"
+
+# User interface
+# --------------
+"ui.background" = { fg = "text", bg = "background" }
+"ui.background.separator" = { fg = "border", bg = "background" }
+
+"ui.text" = "text"
+"ui.text.focus" = { fg = "text", bg = "element_active", modifiers = ["bold"] }
+"ui.text.inactive" = "placeholder"
+"ui.text.directory" = { fg = "muted", modifiers = ["bold"] }
+
+"ui.linenr" = { fg = "line_number" }
+"ui.linenr.selected" = { fg = "bright_text" }
+"ui.gutter" = { bg = "background" }
+"ui.gutter.selected" = { fg = "bright_text", bg = "background" }
+
+"ui.statusline" = { fg = "muted", bg = "surface" }
+"ui.statusline.inactive" = { fg = "placeholder", bg = "darker_background" }
+"ui.statusline.normal" = { fg = "background", bg = "muted", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "background", bg = "green_light", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "background", bg = "orange_smolder", modifiers = ["bold"] }
+"ui.statusline.separator" = { fg = "border", bg = "surface" }
+
+"ui.popup" = { fg = "text", bg = "surface" }
+"ui.popup.info" = { fg = "text", bg = "surface" }
+"ui.window" = { fg = "border" }
+"ui.help" = { fg = "text", bg = "surface" }
+
+"ui.bufferline" = { fg = "muted", bg = "darker_background" }
+"ui.bufferline.active" = { fg = "text", bg = "background", underline = { color = "muted", style = "line" } }
+"ui.bufferline.background" = { bg = "darker_background" }
+
+"ui.virtual" = "placeholder"
+"ui.virtual.ruler" = { bg = "surface" }
+"ui.virtual.whitespace" = "border"
+"ui.virtual.indent-guide" = "border"
+"ui.virtual.wrap" = "border"
+"ui.virtual.inlay-hint" = { fg = "comment", modifiers = ["italic"] }
+"ui.virtual.jump-label" = { fg = "background", bg = "accent", modifiers = ["bold"] }
+
+"ui.selection" = { bg = "selection" }
+"ui.selection.primary" = { bg = "selection_primary" }
+
+"ui.cursor" = { fg = "background", bg = "accent" }
+"ui.cursor.normal" = { fg = "background", bg = "accent" }
+"ui.cursor.insert" = { fg = "background", bg = "green_light" }
+"ui.cursor.select" = { fg = "background", bg = "orange_smolder" }
+"ui.cursor.primary" = { fg = "background", bg = "accent", modifiers = ["bold"] }
+"ui.cursor.primary.normal" = { fg = "background", bg = "accent", modifiers = ["bold"] }
+"ui.cursor.primary.insert" = { fg = "background", bg = "green_light", modifiers = ["bold"] }
+"ui.cursor.primary.select" = { fg = "background", bg = "orange_smolder", modifiers = ["bold"] }
+"ui.cursor.match" = { fg = "accent", modifiers = ["underlined"] }
+"ui.cursor.primary.match" = { fg = "accent", modifiers = ["underlined", "bold"] }
+
+"ui.cursorline.primary" = { bg = "cursorline" }
+"ui.cursorline.secondary" = { bg = "cursorline" }
+"ui.cursorcolumn" = { bg = "cursorline" }
+"ui.cursorcolumn.primary" = { bg = "cursorline" }
+"ui.cursorcolumn.secondary" = { bg = "cursorline" }
+
+"ui.highlight" = { fg = "text", bg = "highlight_bg", modifiers = ["bold"] }
+"ui.highlight.frameline" = { bg = "surface" }
+
+"ui.menu" = { fg = "text", bg = "surface" }
+"ui.menu.selected" = { fg = "background", bg = "muted", modifiers = ["bold"] }
+"ui.menu.scroll" = { fg = "placeholder", bg = "surface" }
+
+"ui.picker.header" = { fg = "muted", bg = "darker_background", modifiers = ["bold"] }
+"ui.picker.header.column" = { fg = "placeholder", bg = "darker_background" }
+"ui.picker.header.column.active" = { fg = "text", bg = "selection", modifiers = ["bold"] }
+
+"ui.debug" = { fg = "golden" }
+"ui.debug.active" = { fg = "background", bg = "golden", modifiers = ["bold"] }
+"ui.debug.breakpoint" = { fg = "red_flame", modifiers = ["bold"] }
+
+# Diagnostics
+# -----------
+"diagnostic.error" = { underline = { color = "red_flame", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "golden", style = "curl" } }
+"diagnostic.info" = { underline = { color = "teal", style = "dotted" } }
+"diagnostic.hint" = { underline = { color = "comment", style = "dotted" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+
+error = { fg = "red_flame", bg = "surface" }
+warning = { fg = "golden", bg = "surface" }
+info = { fg = "teal", bg = "surface" }
+hint = { fg = "comment", bg = "surface" }
+
+# Palette
+# -------
+[palette]
+# Solitude chrome (Zed: background, surface.background, tab_bar.background, element.*)
+background = "#101315"
+surface = "#0c0e10"
+darker_background = "#080a0b"
+element_active = "#232a2e"
+selection = "#343d41"
+selection_primary = "#4b4e55"
+border = "#1e1e1e"
+cursorline = "#1e2427"
+highlight_bg = "#2a3236"
+
+# Solitude text (Zed: text, text.muted, text.placeholder, active_line_number)
+text = "#cacccc"
+muted = "#798186"
+bright_text = "#a5aeb4"
+line_number = "#4b4e55"
+placeholder = "#4b4e55"
+accent = "#de6145"
+
+# Ashen syntax hues as mapped by the Zed theme
+comment = "#737373"
+comment_doc = "#949494"
+red_flame = "#c53030"
+red_kindling = "#bd4c4c"
+red_glowing = "#df6464"
+golden = "#e5a72a"
+orange_glow = "#d87c4a"
+orange_smolder = "#e49a44"
+teal = "#4a8b8b"
+green_light = "#629c7d"
+pink = "#d1728c"
+sky = "#6e91c4"
+grey_operator = "#a7a7a7"
+grey_namespace = "#b4b4b4"

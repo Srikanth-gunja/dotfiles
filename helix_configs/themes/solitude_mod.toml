@@ -3,6 +3,7 @@
 #   bg #101315   text #B4B4B4   bright #E5E5E5   comment #737373
 #   orange #C4693D   red #DF6464   dark red #B14242   error red #C53030
 #   teal #4A8B8B   yellow #E5A72A   grey #949494   operator #E0E2EA
+#   identifiers (variable/function/user-type/label/namespace/module) #FFFFFF
 
 # ========== Keywords (bold, every language, old + new scope names) ==========
 "keyword"                     = { fg = "#E5E5E5", modifiers = ["bold"] }
@@ -25,21 +26,21 @@
 "keyword.directive"           = { fg = "#B14242", modifiers = ["bold"] }
 
 # ========== Functions ==========
-"function"         = { fg = "#E5E5E5" }
-"function.builtin" = { fg = "#E5E5E5" }
-"function.method"  = { fg = "#E5E5E5" }
-"function.special" = { fg = "#E5E5E5" }
+"function"         = { fg = "#FFFFFF" }
+"function.builtin" = { fg = "#FFFFFF" }
+"function.method"  = { fg = "#FFFFFF" }
+"function.special" = { fg = "#FFFFFF" }
 "function.macro"   = { fg = "#B14242", modifiers = ["bold"] }
 
 # ========== Types ==========
 # builtin types (uint16, int32, string) = bold orange
 # user types (myEnigine, owner) = white
-"type"              = { fg = "#E5E5E5" }
+"type"              = { fg = "#FFFFFF" }
 "type.builtin"      = { fg = "#C4693D", modifiers = ["bold"] }
-"type.parameter"    = { fg = "#E5E5E5" }
-"type.enum"         = { fg = "#E5E5E5" }
-"type.enum.variant" = { fg = "#E5E5E5" }
-"constructor"       = { fg = "#E5E5E5" }
+"type.parameter"    = { fg = "#FFFFFF" }
+"type.enum"         = { fg = "#FFFFFF" }
+"type.enum.variant" = { fg = "#FFFFFF" }
+"constructor"       = { fg = "#FFFFFF" }
 
 # ========== Constants / numbers ==========
 "constant"                         = { fg = "#C4693D", modifiers = ["bold"] }
@@ -67,16 +68,16 @@
 "comment.unused"              = { fg = "#737373" }
 
 # ========== Variables / identifiers (vis STYLE_IDENTIFIER = #E5E5E5) ==========
-"variable"                = { fg = "#E5E5E5" }
-"variable.parameter"      = { fg = "#E5E5E5" }
-"variable.builtin"        = { fg = "#E5E5E5" }
-"variable.other"          = { fg = "#E5E5E5" }
-"variable.other.member"   = { fg = "#E5E5E5" }
+"variable"                = { fg = "#FFFFFF" }
+"variable.parameter"      = { fg = "#FFFFFF" }
+"variable.builtin"        = { fg = "#FFFFFF" }
+"variable.other"          = { fg = "#FFFFFF" }
+"variable.other.member"   = { fg = "#FFFFFF" }
 
 # ========== Misc syntax ==========
-"label"       = { fg = "#E5E5E5" }
-"namespace"   = { fg = "#E5E5E5" }
-"module"      = { fg = "#E5E5E5" }
+"label"       = { fg = "#FFFFFF" }
+"namespace"   = { fg = "#FFFFFF" }
+"module"      = { fg = "#FFFFFF" }
 "attribute"   = { fg = "#4A8B8B", modifiers = ["bold"] }
 "tag"         = { fg = "#C53030", modifiers = ["bold"] }
 "special"     = { fg = "#949494" }

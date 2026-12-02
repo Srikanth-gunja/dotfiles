@@ -1,0 +1,53 @@
+# Solitude Transparent for Helix
+# ------------------------------
+# Transparent variant of `solitude`. Anything not listed here is inherited
+# unchanged from the base theme.
+#
+# A TUI cannot paint alpha, so transparency means: no background fill on
+# full-width surfaces, and the terminal's own background (foot, currently
+# `alpha=0.8` in ~/.config/foot/foot.ini) shows the wallpaper through.
+# Text, accents, selections and mode bands keep their original colors.
+
+inherits = "solitude"
+
+# --- Editor text area ---
+"ui.background"           = {}
+"ui.background.separator" = { fg = "border" }
+
+# --- Gutter ---
+"ui.gutter"               = {}
+"ui.gutter.selected"      = { fg = "bright_text" }
+"ui.linenr"               = { fg = "line_number" }
+"ui.linenr.selected"      = { fg = "bright_text" }
+
+# --- Bufferline / statusline ---
+"ui.bufferline"            = { fg = "muted" }
+"ui.bufferline.background" = {}
+"ui.bufferline.active"     = { fg = "text", underline = { color = "muted", style = "line" } }
+"ui.statusline"            = { fg = "muted" }
+"ui.statusline.inactive"   = { fg = "placeholder" }
+"ui.statusline.separator"  = { fg = "border" }
+
+# --- Popups / menus ---
+"ui.popup"      = { fg = "text" }
+"ui.popup.info" = { fg = "text" }
+"ui.help"       = { fg = "text" }
+"ui.menu"       = { fg = "text" }
+"ui.menu.scroll" = { fg = "placeholder" }
+"ui.picker.header" = { fg = "muted", modifiers = ["bold"] }
+"ui.picker.header.column" = { fg = "placeholder" }
+"ui.highlight.frameline" = {}
+
+# --- Focus / cursor line / virtual layers ---
+"ui.cursorline.primary"    = {}
+"ui.cursorline.secondary"  = {}
+"ui.cursorcolumn"          = {}
+"ui.cursorcolumn.primary"  = {}
+"ui.cursorcolumn.secondary" = {}
+"ui.virtual.ruler"         = {}
+"ui.highlight"             = { fg = "text", modifiers = ["bold"] }
+
+# --- Markup code spans: no panel fill ---
+"markup.raw"        = { fg = "green_light" }
+"markup.raw.inline" = { fg = "green_light" }
+"markup.raw.block"  = { fg = "green_light" }

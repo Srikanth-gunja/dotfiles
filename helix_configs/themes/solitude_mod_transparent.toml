@@ -1,0 +1,30 @@
+# Transparent variant of `solitude_mod`.
+# Anything not listed here is inherited unchanged from the base theme.
+# Rule: no `bg` on full-width UI surfaces, so the terminal's own (transparent)
+# background shows through. Text/accents keep their original colors.
+
+inherits = "solitude_mod"
+
+# --- Editor text area ---
+"ui.background"           = {}
+"ui.background.separator" = { fg = "#535353" }
+
+# --- Gutter ---
+"ui.linenr"               = { fg = "#323232" }
+"ui.linenr.selected"      = { fg = "#737373", modifiers = ["bold"] }
+
+# --- Bufferline / statusline ---
+"ui.bufferline"           = { fg = "#737373" }
+"ui.statusline"           = { fg = "#949494" }
+"ui.statusline.inactive"  = { fg = "#737373" }
+
+# --- Popups / menus ---
+"ui.popup"                = { fg = "#B4B4B4" }
+"ui.help"                 = { fg = "#B4B4B4" }
+"ui.menu"                 = { fg = "#B4B4B4" }
+
+# --- Focus / cursor line / virtual layers ---
+"ui.text.focus"           = { fg = "#B4B4B4", modifiers = ["bold"] }
+"ui.virtual.ruler"        = {}
+"ui.cursorline.primary"   = {}
+"ui.highlight"            = { modifiers = ["bold"] }

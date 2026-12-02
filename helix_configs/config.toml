@@ -1,8 +1,8 @@
 
-theme = "solitude_mod" 
+theme = "solitude-transparent"
 [editor]
 line-number = "absolute"
-
+true-color = true
 auto-completion = true
 auto-info = true
 bufferline = "multiple"
@@ -11,7 +11,7 @@ end-of-line-diagnostics = "disable"
 # default-yank-register = "+"
 [editor.inline-diagnostics]
 cursor-line = "warning"
-# other-lines = "disable"
+other-lines = "disable"
 
 [editor.gutters]
 layout = ["diff", "diagnostics", "line-numbers", "spacer"]
@@ -19,8 +19,9 @@ layout = ["diff", "diagnostics", "line-numbers", "spacer"]
 [editor.lsp]
 enable = true
 display-messages = true
-auto-signature-help = true
-display-inlay-hints = true
+auto-signature-help = false
+display-signature-help-docs = false
+display-inlay-hints = false
 
 [keys.insert]
 C-s = [":w", "normal_mode"]
@@ -35,3 +36,5 @@ enable = false
 insert = "block"
 normal = "block"    # Standard block cursor in normal mode
 select = "underline"# Underline in selection mode
+# [editor]
+# true-color = true
