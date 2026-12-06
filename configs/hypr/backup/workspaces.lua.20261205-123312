@@ -1,0 +1,14 @@
+-- Fixed persistent workspaces
+-- https://wiki.hypr.land/Configuring/Core/Rules/Workspace-rules/
+--
+-- Keeps workspaces 1-5 alive on the laptop display even when they contain no
+-- windows. Persistent workspaces still show up in `hyprctl workspaces` and in
+-- shell workspace widgets while empty.
+
+for workspace = 1, 5 do
+  hl.workspace_rule({
+    workspace  = tostring(workspace),
+    monitor    = "eDP-1",
+    persistent = true,
+  })
+end

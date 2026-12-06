@@ -1,0 +1,3 @@
+# Noctalia app-managed UI state — runtime data, not curated config.
+# (settings.toml is kept: it is the GUI-managed config layer.)
+noctalia/.state/state.toml
