@@ -16,10 +16,11 @@ link_dir() {
   local target="$CONFIG_HOME/$name"
   local source="$CONFIGS/$name"
 
-  mkdir -p "$source"
-
   if [ -e "$target" ] && [ ! -L "$target" ]; then
-    if [ -z "$(ls -A "$source")" ]; then
+    if [ ! -e "$source" ] || [ -z "$(ls -A "$source" 2>/dev/null)" ]; then
+      # Remove the empty placeholder first: `mv` would otherwise nest
+      # $target inside the existing $source directory.
+      rm -rf "$source"
       mv "$target" "$source"
       echo "moved  $target -> $source"
     else
@@ -28,10 +29,13 @@ link_dir() {
     fi
   fi
 
+  mkdir -p "$source"
+
   ln -sfn "../dotfiles/configs/$name" "$target"
   echo "linked $target -> ../dotfiles/configs/$name"
 }
 
+link_dir fish
 link_dir foot
 link_dir hypr
 link_dir noctalia

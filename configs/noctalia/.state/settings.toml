@@ -396,6 +396,7 @@ enabled = [ "damian-ds7/battery-threshold" ]
 
 [shell]
 avatar_path = "/home/srikanth/Pictures/movie-scarface-al_pacino-gun-tony_montana-840901.jpeg"
+corner_radius_scale = 0.0
 font_family = "Iosevka Nerd Font"
 password_style = "random"
 polkit_agent = true

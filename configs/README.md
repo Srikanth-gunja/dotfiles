@@ -1,6 +1,6 @@
 # Configs
 
-Live configuration for foot, starship, Noctalia and Hyprland.
+Live configuration for fish, foot, starship, Noctalia and Hyprland.
 
 Each entry below is the **real** directory/file. The path in `$HOME` is a
 symlink pointing back here, so edits made by the app and edits made in this
@@ -8,6 +8,7 @@ repo are the same bytes — nothing to copy or sync.
 
 | App | Real location (this repo) | Symlink in `$HOME` |
 | --- | --- | --- |
+| fish | `dotfiles/configs/fish/` | `~/.config/fish` |
 | foot | `dotfiles/configs/foot/` | `~/.config/foot` |
 | starship | `dotfiles/configs/starship/starship.toml` | `~/.config/starship.toml` |
 | Noctalia (declarative) | `dotfiles/configs/noctalia/` | `~/.config/noctalia` |
