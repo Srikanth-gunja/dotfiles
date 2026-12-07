@@ -60,6 +60,10 @@ hl.config({
   },
 
   scrolling = {
+    -- Wider columns keep the focused window prominent while adjacent
+    -- windows remain visible for the scrolling overview.
+    column_width = 0.9,
+    follow_focus = true,
     fullscreen_on_one_column = true,
   },
 
