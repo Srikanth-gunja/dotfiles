@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup-hyprland-no-wallpaper-flash.sh
+# 20-hyprland-no-wallpaper-flash.sh
 #
 # Stop Hyprland from painting its built-in wall0/1/2.png at login. That image
 # is visible for a split second until Noctalia (or another wallpaper client)
@@ -27,9 +27,9 @@
 # and writing through the symlink keeps the dotfiles layout intact.
 #
 # Run as your normal user after linking your dotfiles:
-#   ~/dotfiles/scripts/setup-hyprland-no-wallpaper-flash.sh
-#   ~/dotfiles/scripts/setup-hyprland-no-wallpaper-flash.sh --dry-run
-#   ~/dotfiles/scripts/setup-hyprland-no-wallpaper-flash.sh --color 0xff1a1a1a
+#   ~/dotfiles/scripts/20-hyprland-no-wallpaper-flash.sh
+#   ~/dotfiles/scripts/20-hyprland-no-wallpaper-flash.sh --dry-run
+#   ~/dotfiles/scripts/20-hyprland-no-wallpaper-flash.sh --color 0xff1a1a1a
 #
 # Then log out and back in (or run: hyprctl reload).
 
@@ -192,7 +192,7 @@ PY
 
 module_content() {
   cat <<EOF
--- Managed by setup-hyprland-no-wallpaper-flash.sh
+-- Managed by 20-hyprland-no-wallpaper-flash.sh
 -- Loaded from hyprland.lua. Turns off Hyprland's built-in wall0/1/2.png so
 -- it cannot flash at login before Noctalia draws the real wallpaper.
 hl.config({

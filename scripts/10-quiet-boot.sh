@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# quiet-boot.sh
+# 10-quiet-boot.sh
 #
 # Hide the boot console text on Arch Linux: no kernel log spam, no systemd
 # status lines, no udev messages. Supports the two layouts this repo targets:
@@ -21,17 +21,17 @@
 # instructions instead of being edited automatically.
 #
 # Run as your normal user (it uses sudo):
-#   ~/dotfiles/scripts/quiet-boot.sh
-#   ~/dotfiles/scripts/quiet-boot.sh --dry-run
+#   ~/dotfiles/scripts/10-quiet-boot.sh
+#   ~/dotfiles/scripts/10-quiet-boot.sh --dry-run
 #
 # Or as root:
-#   sudo ~/dotfiles/scripts/quiet-boot.sh
+#   sudo ~/dotfiles/scripts/10-quiet-boot.sh
 #
 # After it succeeds: reboot, then check:
 #   cat /proc/cmdline
 #
 # Override the tokens if you want a different set:
-#   QUIET_TOKENS="quiet loglevel=3" ~/dotfiles/scripts/quiet-boot.sh
+#   QUIET_TOKENS="quiet loglevel=3" ~/dotfiles/scripts/10-quiet-boot.sh
 
 set -euo pipefail
 

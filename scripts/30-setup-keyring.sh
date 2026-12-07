@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup-noctalia-secrets.sh
+# 30-setup-keyring.sh
 #
 # One-shot setup for Noctalia v5 clipboard + notification history persistence
 # on Arch Linux, plus quiet boot (systemd-boot, UKI or loader entries).
@@ -20,9 +20,13 @@
 #      or to /boot/loader/entries/*.conf if you use loader entries.
 #
 # Run as your NORMAL user (not root):
-#   bash setup-noctalia-secrets.sh
-#   bash setup-noctalia-secrets.sh --yes        # accept package removal/renames
-#   bash setup-noctalia-secrets.sh --no-boot    # skip kernel cmdline changes
+#   bash 30-setup-keyring.sh
+#   bash 30-setup-keyring.sh --yes        # accept package removal/renames
+#   bash 30-setup-keyring.sh --no-boot    # skip kernel cmdline changes
+#   bash 30-setup-keyring.sh --no-wallet  # configure everything, create wallet later
+#
+# --no-wallet is used by ../install.sh: on a fresh machine there is no graphical
+# session yet, so the wallet is created after the first Hyprland login.
 #
 # Every file is backed up as <file>.bak.<timestamp> before editing.
 
@@ -30,9 +34,10 @@ set -euo pipefail
 
 ASSUME_YES=0
 SKIP_BOOT="${SKIP_BOOT:-0}"
+SKIP_WALLET="${SKIP_WALLET:-0}"
 
 usage() {
-  sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,31p' "$0" | sed 's/^# \{0,1\}//'
   exit 0
 }
 
@@ -40,6 +45,7 @@ for arg in "$@"; do
   case "$arg" in
     -y|--yes) ASSUME_YES=1 ;;
     --no-boot) SKIP_BOOT=1 ;;
+    --no-wallet) SKIP_WALLET=1 ;;
     -h|--help) usage ;;
     *) echo "Unknown argument: $arg" >&2; exit 1 ;;
   esac
@@ -70,7 +76,7 @@ XDG_CONFIG_DIR="${XDG_CONFIG_HOME:-$TARGET_HOME/.config}"
 XDG_DATA_DIR="${XDG_DATA_HOME:-$TARGET_HOME/.local/share}"
 XDG_STATE_DIR="${XDG_STATE_HOME:-$TARGET_HOME/.local/state}"
 TS="$(date +%Y%m%d-%H%M%S)"
-LOG="$TARGET_HOME/setup-noctalia-secrets-$TS.log"
+LOG="$TARGET_HOME/setup-keyring-$TS.log"
 exec > >(tee -a "$LOG") 2>&1
 
 command -v pacman >/dev/null || die "This script targets Arch Linux (pacman)."
@@ -191,43 +197,49 @@ EOF
   say "kdewallet created."
 }
 
-say "Checking KWallet wallets"
-if [ -f "$KW/kdewallet.kwl" ]; then
-  say "kdewallet already exists."
-elif [ -f "$KW/Default keyring.kwl" ]; then
-  say "Found wallet 'Default keyring' but no 'kdewallet'."
-  if ask_yes "Rename 'Default keyring' to 'kdewallet' (preserves its secrets)?"; then
-    rename_wallet "Default keyring"
-  else
-    warn "PAM will NOT unlock 'Default keyring'."
-    create_wallet_gui
-  fi
+if [ "$SKIP_WALLET" -eq 1 ]; then
+  warn "Skipping KWallet wallet creation (--no-wallet)."
+  warn "After your first graphical login, run KWalletManager and create wallet"
+  warn "'kdewallet' (Blowfish) with your LOGIN password, then reboot."
 else
-  mapfile -t OTHERS < <(find "$KW" -maxdepth 1 -name '*.kwl' -printf '%f\n' 2>/dev/null | sed 's/\.kwl$//' | grep -vx 'kdewallet' || true)
-  if [ "${#OTHERS[@]}" -gt 0 ]; then
-    say "Existing wallets: ${OTHERS[*]}"
-    if [ -t 0 ] && [ "$ASSUME_YES" -eq 0 ]; then
-      read -r -p "Type the wallet name to rename to 'kdewallet' (empty = create new): " PICK
-      if [ -n "$PICK" ] && [ -f "$KW/$PICK.kwl" ]; then
-        rename_wallet "$PICK"
+  say "Checking KWallet wallets"
+  if [ -f "$KW/kdewallet.kwl" ]; then
+    say "kdewallet already exists."
+  elif [ -f "$KW/Default keyring.kwl" ]; then
+    say "Found wallet 'Default keyring' but no 'kdewallet'."
+    if ask_yes "Rename 'Default keyring' to 'kdewallet' (preserves its secrets)?"; then
+      rename_wallet "Default keyring"
+    else
+      warn "PAM will NOT unlock 'Default keyring'."
+      create_wallet_gui
+    fi
+  else
+    mapfile -t OTHERS < <(find "$KW" -maxdepth 1 -name '*.kwl' -printf '%f\n' 2>/dev/null | sed 's/\.kwl$//' | grep -vx 'kdewallet' || true)
+    if [ "${#OTHERS[@]}" -gt 0 ]; then
+      say "Existing wallets: ${OTHERS[*]}"
+      if [ -t 0 ] && [ "$ASSUME_YES" -eq 0 ]; then
+        read -r -p "Type the wallet name to rename to 'kdewallet' (empty = create new): " PICK
+        if [ -n "$PICK" ] && [ -f "$KW/$PICK.kwl" ]; then
+          rename_wallet "$PICK"
+        else
+          create_wallet_gui
+        fi
       else
         create_wallet_gui
       fi
     else
+      say "No wallet found."
       create_wallet_gui
     fi
-  else
-    say "No wallet found."
-    create_wallet_gui
   fi
-fi
 
-[ -f "$KW/kdewallet.kwl" ] || die "kdewallet.kwl still missing."
+  [ -f "$KW/kdewallet.kwl" ] || die "kdewallet.kwl still missing."
 
-OTHER_WALLETS="$(find "$KW" -maxdepth 1 -name '*.kwl' -printf '%f\n' 2>/dev/null | sed 's/\.kwl$//' | grep -vx 'kdewallet' || true)"
-if [ -n "$OTHER_WALLETS" ]; then
-  warn "Other wallets still exist: $(echo "$OTHER_WALLETS" | tr '\n' ' ')"
-  warn "If PAM fails to unlock kdewallet, keep only kdewallet (KWallet 'Use One Wallet' issue)."
+  OTHER_WALLETS="$(find "$KW" -maxdepth 1 -name '*.kwl' -printf '%f\n' 2>/dev/null | sed 's/\.kwl$//' | grep -vx 'kdewallet' || true)"
+  if [ -n "$OTHER_WALLETS" ]; then
+    warn "Other wallets still exist: $(echo "$OTHER_WALLETS" | tr '\n' ' ')"
+    warn "If PAM fails to unlock kdewallet, keep only kdewallet (KWallet 'Use One Wallet' issue)."
+  fi
 fi
 
 # ---------------------------------------------------------------- dbus service
@@ -409,5 +421,20 @@ Important:
     If it is not, open KWalletManager -> Change Password and set it.
   - The backup of your old wallet (if it was renamed) is in $KW/backup-$TS/
   - Full log: $LOG
+EOF
+
+if [ "$SKIP_WALLET" -eq 1 ]; then
+  cat <<EOF
+
+Wallet creation was skipped (--no-wallet).
+After the first graphical login:
+  KWalletManager -> Wallet -> New Wallet -> name "kdewallet"
+  Encryption: Blowfish (classic)
+  Password:   your LOGIN password
+Then run: noctalia msg config-reload
+EOF
+fi
+
+cat <<EOF
 ============================================================================
 EOF

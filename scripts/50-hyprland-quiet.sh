@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup-hyprland-quiet.sh
+# 50-hyprland-quiet.sh
 #
 # Fresh-system setup for a quiet Hyprland session on Arch + greetd +
 # noctalia-greeter. It:
@@ -18,11 +18,11 @@
 # <file>.bak.<timestamp>.
 #
 # Run as your normal user:
-#   ~/dotfiles/scripts/setup-hyprland-quiet.sh
-#   ~/dotfiles/scripts/setup-hyprland-quiet.sh --dry-run
+#   ~/dotfiles/scripts/50-hyprland-quiet.sh
+#   ~/dotfiles/scripts/50-hyprland-quiet.sh --dry-run
 #
 # Or as root:
-#   sudo ~/dotfiles/scripts/setup-hyprland-quiet.sh
+#   sudo ~/dotfiles/scripts/50-hyprland-quiet.sh
 #
 # After it succeeds: log out and back in. No reboot is needed.
 

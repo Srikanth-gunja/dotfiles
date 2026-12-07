@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# set-noctalia-greeter.sh
+# 40-set-noctalia-greeter.sh
 #
 # Make noctalia-greeter the display greeter on this machine:
 #
@@ -16,12 +16,12 @@
 # after the script finishes to actually land in noctalia-greeter.
 #
 # Run as your normal user:
-#   ~/dotfiles/scripts/set-noctalia-greeter.sh
-#   ~/dotfiles/scripts/set-noctalia-greeter.sh --dry-run
-#   ~/dotfiles/scripts/set-noctalia-greeter.sh --system-setup
+#   ~/dotfiles/scripts/40-set-noctalia-greeter.sh
+#   ~/dotfiles/scripts/40-set-noctalia-greeter.sh --dry-run
+#   ~/dotfiles/scripts/40-set-noctalia-greeter.sh --system-setup
 #
 # Or as root:
-#   sudo ~/dotfiles/scripts/set-noctalia-greeter.sh
+#   sudo ~/dotfiles/scripts/40-set-noctalia-greeter.sh
 #
 # --system-setup additionally runs the helper shipped by noctalia-greeter
 # (PAM runtime patch + synced appearance under /var/lib/noctalia-greeter).
