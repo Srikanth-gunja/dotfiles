@@ -126,36 +126,45 @@ local function send_shortcut_once(mods, key)
 end
 
 -- window class -> { copy = { mods, key }, paste = { mods, key } }
+--
+-- NOTE: letters are sent as raw XKB keycodes (code:54 = C, code:55 = V,
+-- code:53 = X, code:38 = A) instead of names. Hyprland 0.57's
+-- resolveKeycode() looks keys up only in the last keyboard's active layout
+-- and can fail with "send_key_state: key not found" (e.g. when Noctalia's
+-- virtual keyboard is the last one to send input), which made
+-- SUPER+C/V/X silently do nothing. Keycodes bypass that lookup entirely.
+-- These are US-layout positions; revisit if you add another layout group.
 local terminal_copy_paste = {
   foot = {
     copy  = { "CTRL",       "Insert" }, -- clipboard-copy in foot.ini
     paste = { "SHIFT",      "Insert" }, -- clipboard-paste in foot.ini
   },
   kitty = {
-    copy  = { "CTRL SHIFT", "C" },
-    paste = { "CTRL SHIFT", "V" },
+    copy  = { "CTRL SHIFT", "code:54" },
+    paste = { "CTRL SHIFT", "code:55" },
   },
   Alacritty = {
-    copy  = { "CTRL SHIFT", "C" },
-    paste = { "CTRL SHIFT", "V" },
+    copy  = { "CTRL SHIFT", "code:54" },
+    paste = { "CTRL SHIFT", "code:55" },
   },
   alacritty = {
-    copy  = { "CTRL SHIFT", "C" },
-    paste = { "CTRL SHIFT", "V" },
+    copy  = { "CTRL SHIFT", "code:54" },
+    paste = { "CTRL SHIFT", "code:55" },
   },
   ["com.mitchellh.ghostty"] = {
-    copy  = { "CTRL SHIFT", "C" },
-    paste = { "CTRL SHIFT", "V" },
+    copy  = { "CTRL SHIFT", "code:54" },
+    paste = { "CTRL SHIFT", "code:55" },
   },
   ["org.wezfurlong.wezterm"] = {
-    copy  = { "CTRL SHIFT", "C" },
-    paste = { "CTRL SHIFT", "V" },
+    copy  = { "CTRL SHIFT", "code:54" },
+    paste = { "CTRL SHIFT", "code:55" },
   },
 }
 
 local function universal_clipboard_shortcut(default_mods, default_key, action)
   return function()
     local window = hl.get_active_window()
+    hl.exec_cmd(string.format("sh -c 'echo %s %s >> /tmp/opencode/clipdiag.log'", action, window and window.class or "nil"))
     local profile = window and terminal_copy_paste[window.class]
     local shortcut = profile and profile[action]
 
@@ -330,10 +339,10 @@ end
 
 -- ── Clipboard ────────────────────────────────────────────────────────────────
 
-bind(mainMod .. " + A", "Select all", send_shortcut_once("CTRL", "A"))
-bind(mainMod .. " + C", "Universal copy", universal_clipboard_shortcut("CTRL", "C", "copy"))
-bind(mainMod .. " + V", "Universal paste", universal_clipboard_shortcut("CTRL", "V", "paste"))
-bind(mainMod .. " + X", "Universal cut", universal_clipboard_shortcut("CTRL", "X", "cut"))
+bind(mainMod .. " + A", "Select all", send_shortcut_once("CTRL", "code:38"))
+bind(mainMod .. " + C", "Universal copy", universal_clipboard_shortcut("CTRL", "code:54", "copy"))
+bind(mainMod .. " + V", "Universal paste", universal_clipboard_shortcut("CTRL", "code:55", "paste"))
+bind(mainMod .. " + X", "Universal cut", universal_clipboard_shortcut("CTRL", "code:53", "cut"))
 bind(mainMod .. " + CTRL + V", "Clipboard manager", noctalia("panel-toggle clipboard"))
 
 -- ── Noctalia panels / system ─────────────────────────────────────────────────
@@ -408,3 +417,4 @@ bind("XF86AudioNext", "Next track", noctalia("media next"), { locked = true })
 bind("XF86AudioPrev", "Previous track", noctalia("media previous"), { locked = true })
 bind("XF86AudioPlay", "Play/pause", noctalia("media toggle"), { locked = true })
 bind("XF86AudioPause", "Play/pause", noctalia("media toggle"), { locked = true })
+

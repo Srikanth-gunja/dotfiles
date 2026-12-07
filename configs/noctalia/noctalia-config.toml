@@ -60,7 +60,7 @@ widget_order = []
 auto_locate = true
 
 [lockscreen]
-wallpaper = "/home/srikanth/Pictures/Claude-Joseph_Vernet_-_A_Shipwreck_in_Stormy_Seas_(Tempête)_-_c_1773_-_National_Gallery_UK.jpg"
+wallpaper = "/home/srikanth/dotfiles/wallpapers/Claude-Joseph_Vernet_-_A_Shipwreck_in_Stormy_Seas_(Tempête)_-_c_1773_-_National_Gallery_UK.jpg"
 
 [lockscreen_widgets]
 enabled = true
@@ -393,7 +393,7 @@ widget_order = [
 enabled = [ "damian-ds7/battery-threshold" ]
 
 [shell]
-avatar_path = "/home/srikanth/Pictures/movie-scarface-al_pacino-gun-tony_montana-840901.jpeg"
+avatar_path = "/home/srikanth/dotfiles/wallpapers/movie-scarface-al_pacino-gun-tony_montana-840901.jpeg"
 font_family = "Iosevka Nerd Font"
 password_style = "random"
 polkit_agent = true
@@ -429,13 +429,13 @@ wallpaper_scheme = "m3-monochrome"
     community_ids = [ "zed", "fastfetch", "eza" ]
 
 [wallpaper.default]
-path = "/home/srikanth/Pictures/Claude-Joseph_Vernet_-_A_Shipwreck_in_Stormy_Seas_(Tempête)_-_c_1773_-_National_Gallery_UK.jpg"
+path = "/home/srikanth/dotfiles/wallpapers/Claude-Joseph_Vernet_-_A_Shipwreck_in_Stormy_Seas_(Tempête)_-_c_1773_-_National_Gallery_UK.jpg"
 
 [wallpaper.last]
-path = "/home/srikanth/Pictures/Claude-Joseph_Vernet_-_A_Shipwreck_in_Stormy_Seas_(Tempête)_-_c_1773_-_National_Gallery_UK.jpg"
+path = "/home/srikanth/dotfiles/wallpapers/Claude-Joseph_Vernet_-_A_Shipwreck_in_Stormy_Seas_(Tempête)_-_c_1773_-_National_Gallery_UK.jpg"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/srikanth/Pictures/Claude-Joseph_Vernet_-_A_Shipwreck_in_Stormy_Seas_(Tempête)_-_c_1773_-_National_Gallery_UK.jpg"
+path = "/home/srikanth/dotfiles/wallpapers/Claude-Joseph_Vernet_-_A_Shipwreck_in_Stormy_Seas_(Tempête)_-_c_1773_-_National_Gallery_UK.jpg"
 
 [widget.audio_visualizer]
 color_1 = "#DE0B0B"
