@@ -54,17 +54,18 @@ match the system-level steps.
 | 2 | Official packages | Wayland, Hyprland, Noctalia, apps, fonts, theming, keyring | — |
 | 3 | Build yay | Clone the AUR package and `makepkg -si` | — |
 | 4 | AUR packages | `qt6ct-kde`, `qt5ct-kde` | — |
-| 5 | Fonts and theme | Iosevka Nerd Font, adw-gtk3, Papirus, `gsettings` | — |
+| 5 | Fonts and theme | Iosevka Nerd Font 12, adw-gtk3, Papirus, `gsettings` | — |
 | 6 | Link dotfiles | Symlink configs into `$HOME` | `configs/link.sh` |
-| 7 | Quiet boot | Hide kernel/systemd console text | `scripts/10-quiet-boot.sh` |
-| 8 | No wallpaper flash | Disable Hyprland `wall0/1/2.png` + splash | `scripts/20-hyprland-no-wallpaper-flash.sh` |
-| 9 | Noctalia wallpaper | Point Noctalia at `dotfiles/wallpapers/Claude-*.jpg` | `scripts/25-set-noctalia-wallpaper.sh` |
-| 10 | Keyring | KWallet + PAM unlock for clipboard/notification history | `scripts/30-setup-keyring.sh` |
-| 11 | Noctalia greeter | greetd + noctalia-greeter, disable other DMs | `scripts/40-set-noctalia-greeter.sh` |
-| 12 | Quiet Hyprland | Redirect session output, set greeter default | `scripts/50-hyprland-quiet.sh` |
-| 13 | fish shell | `chsh -s /usr/bin/fish` | — |
-| 14 | Services | NetworkManager and Bluetooth | — |
-| 15 | Verify | Commands, packages, links, wallpaper, greetd | — |
+| 7 | Apply fonts everywhere | Iosevka Nerd Font 12 in GTK, Qt, xsettingsd, foot, kitty | `scripts/26-set-app-fonts.sh` |
+| 8 | Quiet boot | Hide kernel/systemd console text | `scripts/10-quiet-boot.sh` |
+| 9 | No wallpaper flash | Disable Hyprland `wall0/1/2.png` + splash | `scripts/20-hyprland-no-wallpaper-flash.sh` |
+| 10 | Noctalia wallpaper | Point Noctalia at `dotfiles/wallpapers/Claude-*.jpg` | `scripts/25-set-noctalia-wallpaper.sh` |
+| 11 | Keyring | KWallet + PAM unlock for clipboard/notification history | `scripts/30-setup-keyring.sh` |
+| 12 | Noctalia greeter | greetd + noctalia-greeter, disable other DMs | `scripts/40-set-noctalia-greeter.sh` |
+| 13 | Quiet Hyprland | Redirect session output, set greeter default | `scripts/50-hyprland-quiet.sh` |
+| 14 | fish shell | `chsh -s /usr/bin/fish` | — |
+| 15 | Services | NetworkManager and Bluetooth | — |
+| 16 | Verify | Commands, packages, links, wallpaper, greetd | — |
 
 Each system script also works standalone; they all support `--dry-run`
 (except the keyring script, which is driven by the installer in
@@ -221,8 +222,17 @@ Expected:
 
 - `hyprctl monitors` lists your display.
 - `display-manager.service` resolves to `greetd.service`.
-- The font is `Iosevka Nerd Font 11`.
+- The font is `Iosevka Nerd Font 12` (monospace: `Iosevka Nerd Font Mono 12`).
 - No error overlay from Hyprland.
+
+If Noctalia generated fresh Qt configs during the first login (so the installer
+had nothing to patch yet), re-apply them once:
+
+```sh
+~/dotfiles/scripts/26-set-app-fonts.sh
+```
+
+Log out and back in (or restart Qt apps) for `qt5ct`/`qt6ct` to pick it up.
 
 ## Troubleshooting
 
@@ -287,6 +297,7 @@ dotfiles/
 │   ├── 10-quiet-boot.sh
 │   ├── 20-hyprland-no-wallpaper-flash.sh
 │   ├── 25-set-noctalia-wallpaper.sh
+│   ├── 26-set-app-fonts.sh
 │   ├── 30-setup-keyring.sh
 │   ├── 40-set-noctalia-greeter.sh
 │   └── 50-hyprland-quiet.sh

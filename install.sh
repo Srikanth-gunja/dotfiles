@@ -241,9 +241,9 @@ step_aur() {
 
 step_theme() {
   say "Setting the Iosevka Nerd Font + adw-gtk3 + Papirus look."
-  gs_set org.gnome.desktop.interface font-name "Iosevka Nerd Font 11"
-  gs_set org.gnome.desktop.interface document-font-name "Adwaita Sans 12"
-  gs_set org.gnome.desktop.interface monospace-font-name "Iosevka Nerd Font Mono 11"
+  gs_set org.gnome.desktop.interface font-name "Iosevka Nerd Font 12"
+  gs_set org.gnome.desktop.interface document-font-name "Iosevka Nerd Font 12"
+  gs_set org.gnome.desktop.interface monospace-font-name "Iosevka Nerd Font Mono 12"
   gs_set org.gnome.desktop.interface gtk-theme "adw-gtk3-dark"
   gs_set org.gnome.desktop.interface icon-theme "Papirus-Dark"
   gs_set org.gnome.desktop.interface color-scheme "prefer-dark"
@@ -257,7 +257,7 @@ step_theme() {
 [Settings]
 gtk-theme-name=adw-gtk3-dark
 gtk-icon-theme-name=Papirus-Dark
-gtk-font-name=Iosevka Nerd Font 11
+gtk-font-name=Iosevka Nerd Font 12
 gtk-cursor-theme-name=default
 gtk-cursor-theme-size=24
 gtk-toolbar-style=GTK_TOOLBAR_ICONS
@@ -279,7 +279,7 @@ EOF
 [Settings]
 gtk-theme-name=adw-gtk3-dark
 gtk-icon-theme-name=Papirus-Dark
-gtk-font-name=Iosevka Nerd Font 11
+gtk-font-name=Iosevka Nerd Font 12
 gtk-cursor-theme-name=default
 gtk-cursor-theme-size=24
 gtk-sound-theme-name=freedesktop
@@ -309,6 +309,10 @@ step_link() {
     return 0
   fi
   "$ROOT/configs/link.sh"
+}
+
+step_app_fonts() {
+  run_script_dry_aware "$ROOT/scripts/26-set-app-fonts.sh"
 }
 
 step_wallpaper() {
@@ -480,8 +484,9 @@ add_step upgrade    "System upgrade"                "pacman -Syu, then install t
 add_step packages   "Official packages"             "Wayland, Hyprland, Noctalia, apps, fonts, theming, keyring" step_packages
 add_step yay        "Build yay from source"         "bootstrap the AUR helper with makepkg" step_yay
 add_step aur        "AUR packages"                  "qt6ct-kde and qt5ct-kde" step_aur
-add_step theme      "Fonts and GTK theme"           "Iosevka Nerd Font, adw-gtk3, Papirus, gsettings" step_theme
+add_step theme      "Fonts and GTK theme"           "Iosevka Nerd Font 12, adw-gtk3, Papirus, gsettings" step_theme
 add_step link       "Link dotfiles"                 "fish, foot, hypr, noctalia, helix, starship, Noctalia state" step_link
+add_step app_fonts  "Apply fonts everywhere"        "Iosevka Nerd Font 12 in GTK, Qt, xsettingsd, foot, kitty" step_app_fonts
 add_step quiet_boot "Quiet boot"                    "hide kernel/systemd text on the console" step_quiet_boot
 add_step no_flash   "No Hyprland wallpaper flash"   "disable wall0/1/2.png and the splash" step_no_flash
 add_step wallpaper  "Noctalia wallpaper"            "point Noctalia at dotfiles/wallpapers/Claude-*.jpg" step_wallpaper
