@@ -111,7 +111,7 @@ link_path() {
 }
 
 # Directory configs inside dotfiles/configs.
-for name in fish foot hypr mango noctalia; do
+for name in fish foot hypr noctalia; do
   link_path "$CONFIG_HOME/$name" "$CONFIGS/$name"
 done
 

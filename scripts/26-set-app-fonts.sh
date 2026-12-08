@@ -79,6 +79,7 @@ ini_set() { # ini_set <file> <section> <key=value>...
   shift 2
   [ "$DRY_RUN" -eq 1 ] && { say "would update $file"; return 0; }
   backup "$file"
+  mkdir -p "$(dirname "$file")"
   python3 - "$file" "$section" "$@" <<'PY'
 import sys
 
