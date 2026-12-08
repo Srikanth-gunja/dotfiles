@@ -2,28 +2,36 @@ config_version = 20
 
 [audio]
 enable_overdrive = true
+spectrum_frame_rate = 30
 
-[bar.default]
-background_opacity = 0.0
-center = [ "active_window", "weather", "clock", "media", "audio_visualizer" ]
-compositor_blur = false
-end = [
-    "tray",
-    "caffeine",
-    "notifications",
-    "clipboard",
-    "network",
-    "bluetooth",
-    "volume",
-    "brightness",
-    "battery",
-    "session"
-]
-font_family = "Iosevka NF"
-margin_ends = 0
-position = "bottom"
-shadow = false
-widget_spacing = 9
+[bar]
+order = [ "default" ]
+
+    [bar.default]
+    background_opacity = 0.0
+    center = [ "active_window", "clock", "media", "audio_visualizer" ]
+    compositor_blur = false
+    end = [
+        "tray",
+        "caffeine",
+        "notifications",
+        "clipboard",
+        "network",
+        "bluetooth",
+        "volume",
+        "brightness",
+        "battery",
+        "session"
+    ]
+    font_family = "Iosevka NF"
+    scale = 1.0500000081956387
+    shadow = false
+    start = [ "control-center", "launcher", "workspaces" ]
+    thickness = 25
+    widget_spacing = 9
+
+[battery]
+warning_threshold = 35
 
 [brightness]
 minimum_brightness = 0.09999999776482582
@@ -46,6 +54,9 @@ refresh_minutes = 5
 sidebar = "full"
 sidebar_section = "none"
 
+    [control_center.calendar]
+    show_week_numbers = true
+
 [desktop_widgets]
 schema_version = 2
 widget_order = []
@@ -56,6 +67,24 @@ widget_order = []
     visible = true
 
     [desktop_widgets.widget]
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = false
+    timeout = 60.0
 
 [location]
 auto_locate = true
@@ -390,8 +419,11 @@ widget_order = [
         mirrored = true
         show_when_idle = true
 
+[plugin_settings."noctalia/umbriel-companion"]
+panel_placement = "floating"
+
 [plugins]
-enabled = [ "damian-ds7/battery-threshold", "ezequiel/mango_layouts", "gambled23/mangowm-keymode", "prponkshe/mango-displays" ]
+enabled = [ "damian-ds7/battery-threshold" ]
 
 [shell]
 avatar_path = "/home/srikanth/Pictures/movie-scarface-al_pacino-gun-tony_montana-840901.jpeg"
@@ -401,6 +433,7 @@ password_style = "random"
 polkit_agent = true
 screen_time_enabled = true
 time_format = "{:%I:%M %p}"
+umbriel_audio_provider_enabled = true
 
     [shell.launcher]
     app_grid = true
@@ -418,6 +451,7 @@ time_format = "{:%I:%M %p}"
     open_near_click_clipboard = true
     open_near_click_control_center = true
     open_near_click_wallpaper = true
+    session_position = "center"
     wallpaper_placement = "floating"
 
 [theme]
@@ -439,32 +473,60 @@ path = "/home/srikanth/dotfiles/wallpapers/Claude-Joseph_Vernet_-_A_Shipwreck_in
 [wallpaper.monitors.eDP-1]
 path = "/home/srikanth/dotfiles/wallpapers/Claude-Joseph_Vernet_-_A_Shipwreck_in_Stormy_Seas_(Tempête)_-_c_1773_-_National_Gallery_UK.jpg"
 
+[widget.active_window]
+capsule = false
+capsule_radius = 0
+
 [widget.audio_visualizer]
 color_1 = "#DE0B0B"
 color_2 = "#4831DC"
 
 [widget.battery]
+capsule = false
+capsule_radius = 0
 color = "#72F086"
 device = "/org/freedesktop/UPower/devices/battery_BAT1"
 display_mode = "graphic"
 font_family = "Iosevka NF"
 
+[widget.bluetooth]
+capsule = false
+capsule_radius = 0
+
 [widget.brightness]
+capsule = false
+capsule_radius = 0
 show_label = false
+
+[widget.caffeine]
+capsule = false
+capsule_radius = 0
+
+[widget.clipboard]
+capsule = false
+capsule_radius = 0
 
 [widget.clock]
 anchor = true
-capsule = false
-capsule_padding = 10
+capsule_border_width = 2.5
+capsule_fill = "on_primary"
+capsule_foreground = "#0DCB4E"
+capsule_opacity = 0.0
+capsule_radius = 1
+color = "#0DCB4E"
 font_family = "Iosevka NFP ExtraBold"
 format = """{:%d %a %b %I:%M:%S %p}
 """
 
 [widget.control-center]
+capsule = false
+capsule_radius = 0
 glyph = "navigation-filled"
 
 [widget.launcher]
-enabled = false
+capsule = false
+capsule_radius = 0
+enabled = true
 
 [widget.media]
 album_art_only = true
@@ -472,9 +534,25 @@ hide_when_no_media = true
 rotate_album_art = true
 
 [widget.network]
+capsule = false
+capsule_radius = 0
 show_label = false
 
+[widget.notifications]
+capsule = false
+capsule_radius = 0
+
+[widget.session]
+capsule = false
+capsule_radius = 0
+
+[widget.tray]
+capsule = false
+capsule_radius = 0
+
 [widget.volume]
+capsule = false
+capsule_radius = 0
 show_label = false
 
 [widget.wallpaper]
@@ -486,7 +564,7 @@ show_condition = false
 
 [widget.workspaces]
 active_pill_size = 1.6
-capsule = false
+capsule_radius = 3
 empty_color = "tertiary_container"
 font_family = "Iosevka NF"
 hide_when_empty = false
