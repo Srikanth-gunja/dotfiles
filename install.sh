@@ -107,8 +107,8 @@ BASE_PACKAGES=(
   # GPU inspection / Vulkan
   vulkan-tools mesa-utils
 
-  # terminal + file manager + viewer
-  foot dolphin gwenview
+  # terminal + viewer (file manager luciole-git comes from the AUR below)
+  foot gwenview
 
   # shell / editor
   fish helix
@@ -139,7 +139,7 @@ BASE_PACKAGES=(
   networkmanager bluez bluez-utils
 )
 
-AUR_PACKAGES=(qt6ct-kde qt5ct-kde)
+AUR_PACKAGES=(qt6ct-kde qt5ct-kde luciole-git)
 
 # ---------------------------------------------------------------- helpers
 sudo_ready() {

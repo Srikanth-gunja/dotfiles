@@ -10,7 +10,7 @@
 | `SUPER + SHIFT + RETURN` | Browser (Firefox) |
 | `SUPER + SHIFT + B` | Browser |
 | `SUPER + SHIFT + ALT + B` | Browser (private) |
-| `SUPER + SHIFT + F` | File manager (Dolphin) |
+| `SUPER + SHIFT + F` | File manager (Luciole) |
 | `SUPER + ALT + SHIFT + F` | File manager (home) |
 | `SUPER + SHIFT + N` | Editor (Helix in foot) |
 | `SUPER + SHIFT + T` | Activity (btop) |

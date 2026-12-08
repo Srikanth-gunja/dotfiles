@@ -19,7 +19,7 @@
 local mainMod      = "SUPER"
 local terminal     = "foot"
 local browser      = "firefox"
-local fileManager  = "dolphin"
+local fileManager  = "luciole"
 local editor       = "foot helix"
 
 local workspaces   = require("hypr.workspaces")

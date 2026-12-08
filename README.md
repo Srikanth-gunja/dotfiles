@@ -79,7 +79,7 @@ Official repositories:
 - Portals: `xdg-desktop-portal`, `xdg-desktop-portal-hyprland`
 - Compositor: `hyprland`, `uwsm`, `qt5-wayland`, `qt6-wayland`
 - Graphics tools: `vulkan-tools`, `mesa-utils`
-- Terminal/file manager: `foot`, `dolphin`, `gwenview`
+- Terminal/file viewer: `foot`, `gwenview`
 - Shell/editor: `fish`, `helix`
 - Shell/greeter: `noctalia`, `noctalia-greeter`, `greetd`
 - Apps: `firefox`, `qbittorrent`, `discord`, `telegram-desktop`, `opencode`, `btop`
@@ -94,6 +94,7 @@ Official repositories:
 AUR (built with `yay`):
 
 - `qt6ct-kde`, `qt5ct-kde` — the KDE-patched Qt configuration tools.
+- `luciole-git` — native Wayland file manager (default file manager).
 
 `yay` itself is built from source, not pulled from a prebuilt binary.
 
