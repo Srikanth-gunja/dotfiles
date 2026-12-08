@@ -17,7 +17,12 @@ hl.config({
     },
 
     -- Resize windows by dragging their borders/gaps.
-    resize_on_border = false,
+    resize_on_border = true,
+
+    -- Widen the invisible grab zone around borders so edges are easy to hit,
+    -- and show the resize cursor when hovering them.
+    extend_border_grab_area = 15,
+    hover_icon_on_border    = true,
 
     -- See https://wiki.hypr.land/Configuring/Extra/Tearing/ before enabling.
     allow_tearing = false,
